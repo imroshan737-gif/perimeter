@@ -1,0 +1,15 @@
+{
+  "system_name": "PERIMETER",
+  "version": "1.0.0",
+  "environment": "development",
+  "db_path": "perimeter.db",
+  "api": {
+    "host": "0.0.0.0",
+    "port": 8000,
+    "cors_origins": ["http://localhost:5173", "http://127.0.0.1:5173"]
+  },
+  "gpio_simulation": {
+    "pins_monitored": [4, 17, 27, 22],
+    "sample_rate_ms": 100
+  }
+}

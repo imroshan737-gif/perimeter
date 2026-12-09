@@ -1,0 +1,237 @@
+{
+  "version": "1.0.0",
+  "building": {
+    "name": "PERIMETER Commercial Facility",
+    "total_floors": 3,
+    "unit": "meters",
+    "coordinate_system": {
+      "origin": [0, 0, 0],
+      "description": "Origin at Floor 1 center of main hall"
+    }
+  },
+  "floors": [
+    {
+      "id": "F1",
+      "name": "Ground Floor",
+      "level": 0,
+      "y": 0,
+      "rooms": [
+        {
+          "id": "F1-LOB",
+          "name": "Lobby / Entrance",
+          "type": "entrance",
+          "dimensions": { "w": 6, "h": 4, "d": 6 },
+          "position": { "x": 0, "y": 0, "z": 0 },
+          "doors": [ { "id": "D-F1-LOB-01", "position": { "x": 0, "y": 0, "z": -3 }, "width": 1 } ],
+          "restricted": false
+        },
+        {
+          "id": "F1-HL1",
+          "name": "Main Hall",
+          "type": "hall",
+          "dimensions": { "w": 12, "h": 4, "d": 8 },
+          "position": { "x": 0, "y": 0, "z": 0 },
+          "doors": [],
+          "restricted": false
+        },
+        {
+          "id": "F1-OFF1",
+          "name": "Office 1",
+          "type": "office",
+          "dimensions": { "w": 4, "h": 4, "d": 4 },
+          "position": { "x": -8, "y": 0, "z": 2 },
+          "doors": [ { "id": "D-F1-OFF1-01", "position": { "x": -6, "y": 0, "z": 2 }, "width": 1 } ],
+          "restricted": false
+        },
+        {
+          "id": "F1-OFF2",
+          "name": "Office 2",
+          "type": "office",
+          "dimensions": { "w": 4, "h": 4, "d": 4 },
+          "position": { "x": -8, "y": 0, "z": -2 },
+          "doors": [ { "id": "D-F1-OFF2-01", "position": { "x": -6, "y": 0, "z": -2 }, "width": 1 } ],
+          "restricted": false
+        },
+        {
+          "id": "F1-SRV",
+          "name": "Server Room",
+          "type": "server_room",
+          "dimensions": { "w": 6, "h": 4, "d": 4 },
+          "position": { "x": 8, "y": 0, "z": 0 },
+          "doors": [ { "id": "D-F1-SRV-01", "position": { "x": 8, "y": 0, "z": -2 }, "width": 1 } ],
+          "restricted": true
+        },
+        {
+          "id": "F1-STAIR-1",
+          "name": "Stairwell",
+          "type": "vertical_transit",
+          "dimensions": { "w": 2, "h": 4, "d": 2 },
+          "position": { "x": 6, "y": 0, "z": 4 },
+          "doors": [],
+          "restricted": false,
+          "connects": ["F2-STAIR-1"]
+        }
+      ],
+      "sensors": [
+        { "id": "PIR-001", "room_id": "F1-LOB", "position": { "x": 0, "y": 0, "z": 0 }, "coverage_radius": 3 },
+        { "id": "PIR-002", "room_id": "F1-OFF1", "position": { "x": -8, "y": 0, "z": 2 }, "coverage_radius": 2 },
+        { "id": "PIR-003", "room_id": "F1-SRV", "position": { "x": 8, "y": 0, "z": 0 }, "coverage_radius": 2 }
+      ],
+      "restricted_zones": [
+        { "id": "RZ-F1-SRV", "room_ids": ["F1-SRV"], "level": "high" }
+      ]
+    },
+    {
+      "id": "F2",
+      "name": "Floor 2",
+      "level": 1,
+      "y": 4,
+      "rooms": [
+        {
+          "id": "F2-LAB",
+          "name": "Tech Lab",
+          "type": "lab",
+          "dimensions": { "w": 12, "h": 4, "d": 8 },
+          "position": { "x": 0, "y": 4, "z": 0 },
+          "doors": [],
+          "restricted": false
+        },
+        {
+          "id": "F2-STOR",
+          "name": "Secure Storage",
+          "type": "storage",
+          "dimensions": { "w": 4, "h": 4, "d": 4 },
+          "position": { "x": 8, "y": 4, "z": 2 },
+          "doors": [ { "id": "D-F2-STOR-01", "position": { "x": 8, "y": 4, "z": 0 }, "width": 1 } ],
+          "restricted": true
+        },
+        {
+          "id": "F2-ARC",
+          "name": "Archive",
+          "type": "storage",
+          "dimensions": { "w": 4, "h": 4, "d": 4 },
+          "position": { "x": -8, "y": 4, "z": 2 },
+          "doors": [ { "id": "D-F2-ARC-01", "position": { "x": -6, "y": 4, "z": 2 }, "width": 1 } ],
+          "restricted": true
+        },
+        {
+          "id": "F2-SEC",
+          "name": "Security Room",
+          "type": "security",
+          "dimensions": { "w": 4, "h": 4, "d": 4 },
+          "position": { "x": -8, "y": 4, "z": -2 },
+          "doors": [ { "id": "D-F2-SEC-01", "position": { "x": -6, "y": 4, "z": -2 }, "width": 1 } ],
+          "restricted": true
+        },
+        {
+          "id": "F2-STAIR-1",
+          "name": "Stairwell",
+          "type": "vertical_transit",
+          "dimensions": { "w": 2, "h": 4, "d": 2 },
+          "position": { "x": 6, "y": 4, "z": 4 },
+          "doors": [],
+          "restricted": false,
+          "connects": ["F1-STAIR-1", "F3-STAIR-1"]
+        }
+      ],
+      "sensors": [
+        { "id": "PIR-004", "room_id": "F2-SEC", "position": { "x": -8, "y": 4, "z": -2 }, "coverage_radius": 2 },
+        { "id": "PIR-005", "room_id": "F2-STOR", "position": { "x": 8, "y": 4, "z": 2 }, "coverage_radius": 2 }
+      ],
+      "restricted_zones": [
+        { "id": "RZ-F2-STOR", "room_ids": ["F2-STOR"], "level": "medium" },
+        { "id": "RZ-F2-ARC", "room_ids": ["F2-ARC"], "level": "medium" },
+        { "id": "RZ-F2-SEC", "room_ids": ["F2-SEC"], "level": "high" }
+      ]
+    },
+    {
+      "id": "F3",
+      "name": "Roof / Technical Plant",
+      "level": 2,
+      "y": 8,
+      "rooms": [
+        {
+          "id": "F3-TECH",
+          "name": "Technical Plant",
+          "type": "technical",
+          "dimensions": { "w": 12, "h": 2, "d": 8 },
+          "position": { "x": 0, "y": 8, "z": 0 },
+          "doors": [ { "id": "D-F3-TECH-01", "position": { "x": 0, "y": 8, "z": 4 }, "width": 1 } ],
+          "restricted": true
+        },
+        {
+          "id": "F3-STAIR-1",
+          "name": "Stairwell",
+          "type": "vertical_transit",
+          "dimensions": { "w": 2, "h": 2, "d": 2 },
+          "position": { "x": 6, "y": 8, "z": 4 },
+          "doors": [],
+          "restricted": false,
+          "connects": ["F2-STAIR-1"]
+        }
+      ],
+      "sensors": [],
+      "restricted_zones": [
+        { "id": "RZ-F3-TECH", "room_ids": ["F3-TECH"], "level": "critical" }
+      ]
+    }
+  ],
+  "sensors": [
+    {
+      "id": "PIR-001",
+      "type": "pir",
+      "floor_id": "F1",
+      "room_id": "F1-LOB",
+      "position": { "x": 0, "y": 0, "z": 0 },
+      "coverage_radius": 3,
+      "active": true
+    },
+    {
+      "id": "PIR-002",
+      "type": "pir",
+      "floor_id": "F1",
+      "room_id": "F1-OFF1",
+      "position": { "x": -8, "y": 0, "z": 2 },
+      "coverage_radius": 2,
+      "active": true
+    },
+    {
+      "id": "PIR-003",
+      "type": "pir",
+      "floor_id": "F1",
+      "room_id": "F1-SRV",
+      "position": { "x": 8, "y": 0, "z": 0 },
+      "coverage_radius": 2,
+      "active": true
+    },
+    {
+      "id": "PIR-004",
+      "type": "pir",
+      "floor_id": "F2",
+      "room_id": "F2-SEC",
+      "position": { "x": -8, "y": 4, "z": -2 },
+      "coverage_radius": 2,
+      "active": true
+    },
+    {
+      "id": "PIR-005",
+      "type": "pir",
+      "floor_id": "F2",
+      "room_id": "F2-STOR",
+      "position": { "x": 8, "y": 4, "z": 2 },
+      "coverage_radius": 2,
+      "active": true
+    }
+  ],
+  "restricted_zones": [
+    { "id": "RZ-F1-SRV", "floor_id": "F1", "room_ids": ["F1-SRV"], "level": "high", "alarm_on_entry": true },
+    { "id": "RZ-F2-STOR", "floor_id": "F2", "room_ids": ["F2-STOR"], "level": "medium", "alarm_on_entry": true },
+    { "id": "RZ-F2-ARC", "floor_id": "F2", "room_ids": ["F2-ARC"], "level": "medium", "alarm_on_entry": true },
+    { "id": "RZ-F2-SEC", "floor_id": "F2", "room_ids": ["F2-SEC"], "level": "high", "alarm_on_entry": true },
+    { "id": "RZ-F3-TECH", "floor_id": "F3", "room_ids": ["F3-TECH"], "level": "critical", "alarm_on_entry": true }
+  ],
+  "transit": [
+    { "id": "F1-STAIR-1", "from": "F1-STAIR-1", "to": "F2-STAIR-1", "type": "staircase" },
+    { "id": "F2-STAIR-1", "from": "F2-STAIR-1", "to": "F3-STAIR-1", "type": "staircase" }
+  ]
+}
