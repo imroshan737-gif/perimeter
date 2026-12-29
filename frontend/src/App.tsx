@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import buildingData from './config/building.json';
 import ImageWalkthrough from './components/ImageWalkthrough';
+import Building3DExplore from './components/Building3DExplore';
 
 interface HardwareState {
   state: string;
@@ -49,6 +50,7 @@ interface ProcessHealth {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<'dashboard' | 'system3d'>('dashboard');
+  const [systemMode, setSystemMode] = useState<'walkthrough' | 'explore3d'>('walkthrough');
   const [health, setHealth] = useState<HealthData | null>(null);
   const [processHealth, setProcessHealth] = useState<ProcessHealth | null>(null);
   const [hwState, setHwState] = useState<HardwareState | null>(null);
@@ -58,9 +60,13 @@ export default function App() {
   const [selectedFloor, setSelectedFloor] = useState<number>(1);
 
   // Intruder live coordinates for 2D blueprint marker & 3D sync
-  const [intruderPos] = useState<{ x: number; y: number; z: number; floor: number; room: string }>({
+  const [intruderPos, setIntruderPos] = useState<{ x: number; y: number; z: number; floor: number; room: string }>({
     x: 0, y: 0, z: 6, floor: 1, room: 'Outside Entrance'
   });
+
+  const handle3DPositionUpdate = (pos: { x: number; y: number; z: number; floor: number; room: string }) => {
+    setIntruderPos(pos);
+  };
 
   // WebSocket state
   const [wsStatus, setWsStatus] = useState<string>('Connecting...');
@@ -221,7 +227,38 @@ export default function App() {
 
       {/* Conditional View: Dashboard vs 3D Immersive Simulation */}
       {activeTab === 'system3d' ? (
-        <ImageWalkthrough />
+        <div className="flex-1 flex flex-col">
+          {/* System Mode Toggle */}
+          <div className="border-b border-perimeter-gray-800 bg-perimeter-gray-900 px-6 py-3">
+            <div className="flex items-center gap-4 font-mono text-xs">
+              <span className="text-perimeter-gray-400 uppercase tracking-wider">View Mode:</span>
+              <button
+                onClick={() => setSystemMode('walkthrough')}
+                className={`px-4 py-1.5 rounded transition ${
+                  systemMode === 'walkthrough'
+                    ? 'bg-perimeter-lime text-perimeter-black font-bold'
+                    : 'bg-perimeter-black border border-perimeter-gray-800 text-perimeter-gray-400 hover:text-white'
+                }`}
+              >
+                Image Walkthrough
+              </button>
+              <button
+                onClick={() => setSystemMode('explore3d')}
+                className={`px-4 py-1.5 rounded transition ${
+                  systemMode === 'explore3d'
+                    ? 'bg-perimeter-lime text-perimeter-black font-bold'
+                    : 'bg-perimeter-black border border-perimeter-gray-800 text-perimeter-gray-400 hover:text-white'
+                }`}
+              >
+                3D Explore
+              </button>
+            </div>
+          </div>
+          {/* System Content */}
+          <div className="flex-1">
+            {systemMode === 'walkthrough' ? <ImageWalkthrough /> : <Building3DExplore onPositionUpdate={handle3DPositionUpdate} />}
+          </div>
+        </div>
       ) : (
         <main className="flex-1 p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-[1800px] w-full mx-auto">
           {/* LEFT COLUMN: Controls & Security Overview (3 cols) */}
